@@ -100,7 +100,8 @@ public class FolderController extends MongoDbControllerHelper {
 
     @Put("folders/delete")
     @ApiDoc("delete folder by id")
-    @ResourceFilter(FolderRight.class)
+    // Plusieurs dossiers dans le corps de la requête : le service ne supprime que ceux de l'usager.
+    @SecuredAction(value = "", type = ActionType.AUTHENTICATED)
     public void deleteFolder(HttpServerRequest request) {
         UserUtils.getUserInfos(this.eb, request, user -> {
             RequestUtils.bodyToJson(request, pathPrefix + "folder", body -> {
